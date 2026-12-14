@@ -1,0 +1,39 @@
+
+[
+    {
+        "id": "beginning001",
+        "chapter_slug": "beginning",
+        "title": "Our First Date",
+        "description": "The day when everything started. I never knew that this simple moment would become one of my favorite memories with you. ♡",
+        "filename": "first_date.jpg",
+        "media_type": "photo",
+        "folder": "photos"
+    },
+    {
+        "id": "beginning002",
+        "chapter_slug": "beginning",
+        "title": "Our First Selfie",
+        "description": "One of the first pictures of us together. A simple photo, but it holds a very special place in my heart.",
+        "filename": "first_selfie.jpg",
+        "media_type": "photo",
+        "folder": "photos"
+    },
+    {
+        "id": "beginning003",
+        "chapter_slug": "beginning",
+        "title": "Tinuy-an with you",
+        "description": "Enjoying the little things with my favorite person. I hope we get to experience more beautiful days like this.",
+        "filename": "beach_together.jpg",
+        "media_type": "photo",
+        "folder": "photos"
+    },
+    {
+        "id": "beginning004",
+        "chapter_slug": "beginning",
+        "title": "Intrams with you",
+        "description": "Another beautiful memory added to our love story. Thank you for choosing me every single day.",
+        "filename": "anniversary.jpg",
+        "media_type": "photo",
+        "folder": "photos"
+    }
+]

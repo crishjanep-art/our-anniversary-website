@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Love Story ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffe0e9, #ffc2d1, #ffb3c6);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 40px 25px;
+            text-align: center;
+            background: rgba(255,255,255,0.85);
+            border-radius: 25px;
+            box-shadow: 0 10px 35px rgba(150,40,80,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #754052;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .heart {
+            font-size: 65px;
+            margin: 15px 0;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        button {
+            border: none;
+            padding: 13px 25px;
+            border-radius: 30px;
+            background: #d6336c;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 8px;
+        }
+
+        button:hover {
+            background: #a61e4d;
+            transform: scale(1.05);
+        }
+
+        #musicStatus {
+            font-size: 13px;
+            color: #a61e4d;
+            margin-top: 10px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: #d6336c;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        .floating {
+            position: absolute;
+            font-size: 25px;
+            animation: float 7s linear infinite;
+            opacity: 0.7;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Our Love Story ❤️</h1>
+
+        <div class="heart">💗</div>
+
+        <p>
+            Every moment with you is special.
+            Thank you for being part of my life.
+            I love you always! ❤️
+        </p>
+
+        <button id="musicButton" onclick="toggleMusic()">
+            🎵 Play Our Song
+        </button>
+
+        <p id="musicStatus">
+            Music is currently paused.
+        </p>
+
+        <a href="{{ url_for('index') }}" class="back-btn">
+            ← Back to Our Story
+        </a>
+
+    </div>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="{{ url_for('static', filename='music/oursong.mp3') }}"
+                type="audio/mpeg">
+    </audio>
+
+    <script>
+
+        const music = document.getElementById("backgroundMusic");
+        const musicButton = document.getElementById("musicButton");
+        const musicStatus = document.getElementById("musicStatus");
+
+        async function toggleMusic() {
+
+            if (music.paused) {
+
+                try {
+
+                    await music.play();
+
+                    musicButton.innerHTML = "⏸ Pause Our Song";
+                    musicStatus.innerHTML = "🎶 Now Playing Our Song ❤️";
+
+                } catch (error) {
+
+                    console.error("Music playback error:", error);
+
+                    musicStatus.innerHTML =
+                        "Unable to play music. Please check the file.";
+
+                }
+
+            } else {
+
+                music.pause();
+
+                musicButton.innerHTML = "🎵 Play Our Song";
+                musicStatus.innerHTML = "Music is currently paused.";
+
+            }
+        }
+
+        music.addEventListener("play", function() {
+            musicButton.innerHTML = "⏸ Pause Our Song";
+        });
+
+        music.addEventListener("pause", function() {
+            musicButton.innerHTML = "🎵 Play Our Song";
+        });
+
+        music.addEventListener("error", function() {
+            musicStatus.innerHTML = "⚠️ Error loading music file.";
+            console.error("Audio file could not be loaded.");
+        });
+
+        // FLOATING HEARTS AND STARS
+        function createHeart() {
+
+            const heart = document.createElement("div");
+
+            heart.className = "floating";
+            heart.innerHTML = Math.random() > 0.5 ? "❤️" : "✨";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration =
+                (4 + Math.random() * 5) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 9000);
+        }
+
+        setInterval(createHeart, 700);
+
+    </script>
+
+</body>
+</html>

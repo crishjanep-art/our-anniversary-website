@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Chapters | Joy</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Kalam:wght@300;400;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+</head>
+
+<body class="chapters-page dark-mode">
+
+    <header class="chapter-header">
+        <a href="/" class="back-link">← Back home</a>
+        <span>OUR LITTLE WORLD ♡</span>
+    </header>
+
+    <main class="chapter-container">
+
+        <p class="chapter-label">✧ A JOURNEY THROUGH US ✧</p>
+
+        <h1>
+            Every chapter is <br>
+            <i>my favorite</i> with you.
+        </h1>
+
+        <p class="chapter-intro">
+            Six little chapters, one beautiful love story.
+            Where would you like to begin, Joy?
+        </p>
+
+        <div class="chapter-grid">
+
+            {% for slug, item in chapters.items() %}
+
+            <a href="{{ url_for('chapter', slug=slug) }}"
+               class="chapter-card">
+
+                <span class="chapter-number">
+                    CHAPTER {{ item.number }}
+                </span>
+
+                <div class="chapter-icon">
+                    {{ item.icon }}
+                </div>
+
+                <h2>{{ item.title }}</h2>
+
+                <p>{{ item.subtitle }}</p>
+
+                <span class="chapter-open">
+                    Open chapter →
+                </span>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+        <p class="chapter-footer">
+            MADE WITH LOVE, JUST FOR YOU ♡
+        </p>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Love Story | For CJ</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Kalam:wght@300;400;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+</head>
+
+<body class="dark-mode">
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" style="position:relative; z-index:100;">
+
+        <div class="logo">our little story ♡</div>
+
+
+    </nav>
+
+    <!-- HERO SECTION -->
+    <main class="hero">
+
+        <div class="scrapbook-tag">
+            ✧ A LITTLE GIFT MADE WITH LOVE ✧
+        </div>
+
+        <h1>
+            Four Years of <br>
+            <span>Us.</span>
+        </h1>
+
+        <p class="subtitle">
+            To my favorite person, love.
+            <br>
+            Every page of this little world is about you and me.
+        </p>
+
+        <!-- ENVELOPE -->
+        <div class="envelope-area">
+
+            <button type="button"
+                    class="click-text"
+                    id="openLetterBtn">
+                I have something to tell you... ♡
+            </button>
+
+            <div class="envelope" id="envelope">
+
+                <div class="envelope-back"></div>
+
+                <div class="letter" id="letter">
+
+                    <div class="letter-content">
+
+                        <span class="letter-heart">♡</span>
+
+                        <h2>Dear love,</h2>
+
+                        <p>
+                            If I could go back to the day
+                            our story started, I would
+                            still choose you.
+                        </p>
+
+                        <p>
+                            Thank you for being part
+                            of my life and for giving
+                            me four beautiful years
+                            of memories.
+                        </p>
+
+                        <p class="signature">
+                            Forever yours,
+                            <br>
+                            Your favorite person ♡
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+
+                <div class="envelope-seal">♡</div>
+
+            </div>
+
+            <p class="envelope-instruction">
+                Tap the envelope to open your letter
+            </p>
+
+        </div>
+
+        <!-- EXPLORE BUTTON -->
+        <a href="{{ url_for('chapters_page') }}"
+           class="discover-btn">
+            Explore Our Story →
+        </a>
+
+        <div class="bottom-note">
+            EST. 2022 · MADE WITH ALL MY LOVE
+        </div>
+
+    </main>
+
+    <!-- SURPRISE MESSAGE -->
+    <section class="surprise" id="surprise">
+
+        <div class="surprise-card">
+
+            <span>♡</span>
+
+            <h2>And the best part?</h2>
+
+            <p>
+                Out of all the stories I could have lived,
+                I'm grateful that ours became my favorite.
+            </p>
+
+            <p class="handwritten">
+                I love you, Love. Always. ♡
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/script.js') }}?v=6"></script>
+
+</body>
+</html>
+```

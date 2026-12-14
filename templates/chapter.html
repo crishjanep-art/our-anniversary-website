@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ chapter.title }} | Our Love Story</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Kalam:wght@300;400;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* MEMORY SCRAPBOOK */
+
+        .memory-section {
+            width: 100%;
+            margin: 55px auto;
+            text-align: left;
+        }
+
+        .memory-intro {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .memory-intro h2 {
+            font-family: 'DM Serif Display', serif;
+            color: #edb6ca;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .memory-intro p {
+            color: #c9b4c0;
+            line-height: 2;
+            font-size: 13px;
+        }
+
+        .gallery-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .gallery-heading h2 {
+            font-family: 'DM Serif Display', serif;
+            color: #edb6ca;
+            font-size: 34px;
+        }
+
+        .gallery-heading p {
+            color: #c9b4c0;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .memory-card {
+            background: linear-gradient(145deg, #392337, #211722);
+            border: 1px solid rgba(219,157,183,.2);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: .3s;
+            min-width: 0;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-5px);
+            border-color: #d98ba9;
+            box-shadow: 0 10px 25px rgba(217,139,169,.12);
+        }
+
+        .memory-media {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            background: #160f18;
+            overflow: hidden;
+        }
+
+        .memory-media img,
+        .memory-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .memory-details {
+            padding: 18px;
+        }
+
+        .memory-details h3 {
+            font-family: 'DM Serif Display', serif;
+            color: #edb6ca;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .memory-details p {
+            color: #d4bdc9;
+            font-size: 11px;
+            line-height: 1.9;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .memory-footer {
+            color: #d98ba9;
+            font-family: 'Kalam', cursive;
+            font-size: 14px;
+            margin-top: 13px;
+        }
+
+        /* GRADUATION MEMORY */
+
+        .graduation-card {
+            max-width: 650px;
+            margin: 0 auto 55px;
+            background: linear-gradient(145deg, #392337, #211722);
+            border: 1px solid rgba(219,157,183,.35);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(217,139,169,.10);
+            transition: .3s;
+        }
+
+        .graduation-card:hover {
+            transform: translateY(-5px);
+            border-color: #d98ba9;
+            box-shadow: 0 12px 30px rgba(217,139,169,.18);
+        }
+
+        .graduation-image {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: #160f18;
+            overflow: hidden;
+        }
+
+        .graduation-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .graduation-caption {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .graduation-caption h3 {
+            font-family: 'DM Serif Display', serif;
+            color: #edb6ca;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .graduation-caption p {
+            color: #d4bdc9;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .graduation-caption .memory-footer {
+            font-size: 17px;
+        }
+
+        /* EMPTY GALLERY */
+
+        .empty-gallery {
+            text-align: center;
+            padding: 50px 15px;
+            border: 1px dashed #81516a;
+            border-radius: 15px;
+            color: #c9b4c0;
+        }
+
+        .empty-gallery span {
+            display: block;
+            font-size: 42px;
+            color: #e7a9c0;
+            margin-bottom: 15px;
+        }
+
+        .back-chapters {
+            margin-bottom: 40px;
+        }
+
+        /* OTHER CHAPTERS */
+
+        .chapter-content {
+            margin: 60px auto;
+            text-align: center;
+        }
+
+        /* =====================================
+           1,461 REASONS
+        ===================================== */
+
+        .reasons-container {
+            max-width: 850px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        .reasons-heading {
+            margin-bottom: 40px;
+        }
+
+        .reasons-heading .small-label {
+            color: #d98ba9;
+            font-size: 11px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        .reasons-heading h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(35px, 6vw, 55px);
+            color: #edb6ca;
+            margin-bottom: 15px;
+        }
+
+        .reasons-heading h3 {
+            color: #f2d5e1;
+            font-family: 'Kalam', cursive;
+            font-size: 21px;
+            font-weight: 400;
+        }
+
+        .reasons-heading p {
+            color: #c9b4c0;
+            font-size: 13px;
+            line-height: 2;
+            margin-top: 12px;
+        }
+
+        .reasons-time-card {
+            padding: 30px 20px;
+            margin: 50px auto 35px;
+            max-width: 850px;
+            background: linear-gradient(145deg, #392337, #211722);
+            border: 1px solid rgba(219,157,183,.3);
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(217,139,169,.08);
+        }
+
+        .reasons-time-card h3 {
+            font-family: 'DM Serif Display', serif;
+            color: #edb6ca;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .reasons-time-card p {
+            color: #d4bdc9;
+            font-size: 13px;
+            line-height: 2;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .reason-box {
+            background: linear-gradient(145deg, #392337, #211722);
+            border: 1px solid rgba(219,157,183,.35);
+            border-radius: 20px;
+            padding: 45px 30px;
+            margin: 0 auto 25px;
+            max-width: 850px;
+            min-height: 230px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(217,139,169,.10);
+        }
+
+        .reason-number {
+            color: #d98ba9;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .reason-text {
+            color: #f5dce6;
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(21px, 4vw, 30px);
+            line-height: 1.6;
+            max-width: 650px;
+        }
+
+        .reason-heart {
+            color: #e7a9c0;
+            font-size: 28px;
+            margin-top: 20px;
+        }
+
+        .reason-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .reason-btn {
+            border: 1px solid #d98ba9;
+            border-radius: 30px;
+            padding: 13px 23px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .reason-btn.primary {
+            background: #d98ba9;
+            color: #211722;
+        }
+
+        .reason-btn.secondary {
+            background: transparent;
+            color: #edb6ca;
+        }
+
+        .reason-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 18px rgba(217,139,169,.2);
+        }
+
+        .reason-counter {
+            color: #c9b4c0;
+            font-size: 12px;
+            margin: 20px 0 35px;
+        }
+
+        .reason-counter span {
+            color: #edb6ca;
+            font-weight: 600;
+        }
+
+        .favorite-section {
+            max-width: 850px;
+            margin: 35px auto 0;
+            background: rgba(57,35,55,.55);
+            border: 1px solid rgba(219,157,183,.2);
+            border-radius: 18px;
+            padding: 25px;
+            text-align: left;
+        }
+
+        .favorite-section h3 {
+            text-align: center;
+            color: #edb6ca;
+            font-family: 'DM Serif Display', serif;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .favorite-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .favorite-list li {
+            color: #d4bdc9;
+            font-size: 12px;
+            line-height: 1.8;
+            padding: 12px 5px;
+            border-bottom: 1px solid rgba(219,157,183,.15);
+        }
+
+        .favorite-list li:last-child {
+            border-bottom: none;
+        }
+
+        .no-favorites {
+            color: #a98d9c;
+            text-align: center;
+            font-size: 12px;
+            padding: 15px;
+        }
+
+        .final-letter {
+            max-width: 850px;
+            margin: 55px auto 0;
+            padding: 40px 28px;
+            background: linear-gradient(145deg, #42283c, #241824);
+            border: 1px solid rgba(219,157,183,.35);
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .final-letter .letter-icon {
+            font-size: 35px;
+            color: #e7a9c0;
+            margin-bottom: 15px;
+        }
+
+        .final-letter h3 {
+            font-family: 'DM Serif Display', serif;
+            color: #edb6ca;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .final-letter p {
+            color: #d4bdc9;
+            font-size: 13px;
+            line-height: 2.2;
+        }
+
+        .final-letter .signature {
+            color: #edb6ca;
+            font-family: 'Kalam', cursive;
+            font-size: 20px;
+            margin-top: 25px;
+        }
+
+        .reason-message {
+            color: #edb6ca;
+            font-size: 12px;
+            margin-top: 12px;
+            min-height: 20px;
+        }
+
+        /* =====================================
+           OPEN WHEN LETTERS
+        ===================================== */
+
+        .letter-container {
+            max-width: 780px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        .letter-paper {
+            background: linear-gradient(145deg, #392337, #211722);
+            border: 1px solid rgba(219,157,183,.35);
+            border-radius: 20px;
+            padding: 45px 40px;
+            box-shadow: 0 10px 35px rgba(217,139,169,.12);
+            text-align: left;
+        }
+
+        .letter-top {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .letter-top .heart {
+            color: #e7a9c0;
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .letter-top h2 {
+            font-family: 'DM Serif Display', serif;
+            color: #edb6ca;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .letter-top p {
+            color: #c9b4c0;
+            font-family: 'Kalam', cursive;
+            font-size: 17px;
+        }
+
+        .letter-divider {
+            width: 70px;
+            height: 1px;
+            background: #d98ba9;
+            margin: 25px auto;
+        }
+
+        .letter-body {
+            color: #e2cbd6;
+            font-size: 13px;
+            line-height: 2.3;
+        }
+
+        .letter-body p {
+            margin-bottom: 20px;
+        }
+
+        .letter-greeting {
+            color: #edb6ca;
+            font-family: 'Kalam', cursive;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .letter-signature {
+            color: #edb6ca;
+            font-family: 'Kalam', cursive;
+            font-size: 21px;
+            margin-top: 30px;
+        }
+
+        .letter-footer {
+            text-align: center;
+            color: #d98ba9;
+            font-family: 'Kalam', cursive;
+            font-size: 16px;
+            margin-top: 30px;
+        }
+
+        /* =====================================
+           ANNIVERSARY MUSIC BUTTON
+        ===================================== */
+
+        .anniversary-song-button {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            z-index: 9999;
+
+            background: linear-gradient(135deg, #edb6ca, #d98ba9);
+            color: #211722;
+
+            border: none;
+            border-radius: 50px;
+            padding: 15px 22px;
+
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            box-shadow: 0 5px 25px rgba(217,139,169,.35);
+            transition: .3s;
+        }
+
+        .anniversary-song-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(217,139,169,.5);
+        }
+
+        .anniversary-song-button.playing {
+            background: linear-gradient(135deg, #392337, #211722);
+            color: #edb6ca;
+            border: 1px solid #d98ba9;
+        }
+
+        .anniversary-letter-hidden {
+            display: none;
+        }
+
+        .anniversary-letter-visible {
+            display: block;
+            animation: letterReveal 1.2s ease forwards;
+        }
+
+        @keyframes letterReveal {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* TABLET */
+
+        @media(max-width: 1000px) {
+            .memory-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 550px) {
+            .memory-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .memory-media {
+                aspect-ratio: 4 / 3;
+            }
+
+            .memory-details {
+                padding: 20px;
+            }
+
+            .memory-intro h2,
+            .gallery-heading h2 {
+                font-size: 27px;
+            }
+
+            .graduation-caption {
+                padding: 20px;
+            }
+
+            .graduation-caption h3 {
+                font-size: 22px;
+            }
+
+            .reasons-container {
+                margin-top: 35px;
+            }
+
+            .reason-box {
+                padding: 35px 18px;
+            }
+
+            .reason-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .reason-btn {
+                width: 100%;
+            }
+
+            .final-letter {
+                padding: 30px 20px;
+            }
+
+            .letter-paper {
+                padding: 30px 20px;
+            }
+
+            .letter-top h2 {
+                font-size: 27px;
+            }
+
+            .letter-body {
+                font-size: 12px;
+            }
+
+            .anniversary-song-button {
+                right: 15px;
+                bottom: 15px;
+                padding: 13px 18px;
+                font-size: 11px;
+            }
+        }
+
+    </style>
+</head>
+
+<body class="chapters-page dark-mode">
+
+<header class="chapter-header">
+
+    <a href="{{ url_for('chapters_page') }}" class="back-link">
+        ← All Chapters
+    </a>
+
+    <span>OUR LITTLE WORLD ♡</span>
+
+</header>
+
+<main class="single-chapter">
+
+    <p class="chapter-label">
+        ✧ CHAPTER {{ chapter.number }} ✧
+    </p>
+
+    <div class="single-icon">
+        {{ chapter.icon }}
+    </div>
+
+    <h1>{{ chapter.title }}</h1>
+
+    <h3>{{ chapter.subtitle }}</h3>
+
+    <p class="single-description">
+        {{ chapter.description }}
+    </p>
+
+
+    {% if slug == "beginning" %}
+
+        <!-- OUR BEGINNING -->
+
+        <section class="memory-section">
+
+            <div class="memory-intro">
+
+                <h2>It all started in 2022...</h2>
+
+                <p>
+                    This is where our story begins.
+                    A story I would choose all over again.
+                </p>
+
+                <p style="font-family:'Kalam',cursive;
+                          color:#e7a9c0;
+                          font-size:17px;
+                          margin-top:15px;">
+
+                    Every little moment with you is a memory
+                    worth keeping. ♡
+
+                </p>
+
+            </div>
+
+            <div class="gallery-heading">
+
+                <h2>Our Beautiful Memories</h2>
+
+                <p>
+                    Little moments, forever memories.
+                </p>
+
+            </div>
+
+            {% if memories %}
+
+                <div class="memory-grid">
+
+                    {% for memory in memories %}
+
+                        <article class="memory-card">
+
+                            <div class="memory-media">
+
+                                {% if memory.media_type == "photo" %}
+
+                                    <img
+                                        src="{{ url_for('static', filename='uploads/' + memory.folder + '/' + memory.filename) }}"
+                                        alt="{{ memory.title }}"
+                                        loading="lazy"
+                                    >
+
+                                {% elif memory.media_type == "video" %}
+
+                                    <video controls preload="metadata">
+
+                                        <source
+                                            src="{{ url_for('static', filename='uploads/' + memory.folder + '/' + memory.filename) }}"
+                                        >
+
+                                        Your browser does not support video.
+
+                                    </video>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="memory-details">
+
+                                <h3>{{ memory.title }}</h3>
+
+                                <p>{{ memory.description }}</p>
+
+                                <div class="memory-footer">
+                                    Forever us ♡
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-gallery">
+
+                    <span>♡</span>
+
+                    <h3>Our story is waiting...</h3>
+
+                    <p>
+                        Beautiful memories will be placed here.
+                        Every moment has a story worth keeping.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+    {% elif slug == "memories" %}
+
+        <!-- MEMORY LANE -->
+
+        <section class="memory-section">
+
+            <div class="gallery-heading">
+
+                <h2>Our Little Moments ♡</h2>
+
+                <p>
+                    Every picture holds a memory worth keeping.
+                </p>
+
+            </div>
+
+            <!-- GRADUATION PICTURE WITH YOU -->
+
+            <article class="graduation-card">
+
+                <div class="graduation-image">
+
+                    <img
+                        src="{{ url_for('static', filename='uploads/photos/graduation_with_you.jpg') }}"
+                        alt="My Graduation with You"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="graduation-caption">
+
+                    <h3>My Graduation with You ♡</h3>
+
+                    <p>
+                        One of my proudest moments became even more
+                        special because you were there beside me.
+
+                        Thank you for celebrating this milestone
+                        with me. I'm grateful to have you in my journey.
+
+                        Every achievement feels more meaningful
+                        when I get to share it with you. ♡
+                    </p>
+
+                    <div class="memory-footer">
+                        My favorite person in every milestone. ♡
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- OTHER MEMORIES -->
+
+            {% if memories %}
+
+                <div class="memory-grid">
+
+                    {% for memory in memories %}
+
+                        <article class="memory-card">
+
+                            <div class="memory-media">
+
+                                {% if memory.media_type == "photo" %}
+
+                                    <img
+                                        src="{{ url_for('static', filename='uploads/' + memory.folder + '/' + memory.filename) }}"
+                                        alt="{{ memory.title }}"
+                                        loading="lazy"
+                                    >
+
+                                {% elif memory.media_type == "video" %}
+
+                                    <video controls preload="metadata">
+
+                                        <source
+                                            src="{{ url_for('static', filename='uploads/' + memory.folder + '/' + memory.filename) }}"
+                                        >
+
+                                        Your browser does not support video.
+
+                                    </video>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="memory-details">
+
+                                <h3>{{ memory.title }}</h3>
+
+                                <p>{{ memory.description }}</p>
+
+                                <div class="memory-footer">
+                                    Forever us ♡
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+    {% elif slug == "reasons" %}
+
+        <!-- 1,461 REASONS -->
+
+        <section class="reasons-container">
+
+            <div class="reasons-time-card">
+
+                <h3>35,064 Hours &amp; 1,461 Days</h3>
+
+                <p>
+                    35,064 hours and 1,461 days with you,
+                    and still, I have 1,461 reasons to love you
+                    and choose you every single day.
+
+                    These numbers may count our time together,
+                    but they could never measure how much you mean to me. ♡
+                </p>
+
+            </div>
+
+
+            <!-- RANDOM REASON DISPLAY -->
+
+            <div class="reason-box">
+
+                <p class="reason-number" id="reasonNumber">
+                    REASON #1
+                </p>
+
+                <p class="reason-text" id="reasonText">
+                    Because your smile makes even my hardest days
+                    feel a little brighter.
+                </p>
+
+                <div class="reason-heart">♡</div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="reason-actions">
+
+                <button type="button"
+                        class="reason-btn primary"
+                        id="discoverReason">
+
+                    ✧ Discover a Reason
+
+                </button>
+
+                <button type="button"
+                        class="reason-btn secondary"
+                        id="nextReason">
+
+                    Next Reason →
+
+                </button>
+
+                <button type="button"
+                        class="reason-btn secondary"
+                        id="favoriteReason">
+
+                    ♡ Save as Favorite
+
+                </button>
+
+            </div>
+
+
+            <p class="reason-message" id="reasonMessage"
+               aria-live="polite"></p>
+
+
+            <!-- COUNTER -->
+
+            <p class="reason-counter">
+
+                You've discovered
+                <span id="discoveredCount">0</span>
+                out of
+                <span id="totalReasons">0</span>
+                reasons. ♡
+
+            </p>
+
+
+            <!-- FAVORITE REASONS -->
+
+            <div class="favorite-section">
+
+                <h3>♡ My Favorite Reasons</h3>
+
+                <ul class="favorite-list" id="favoriteList">
+
+                    <li class="no-favorites">
+                        Your favorite reasons will appear here.
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- FINAL LETTER -->
+
+            <div class="final-letter">
+
+                <div class="letter-icon">♡</div>
+
+                <h3>After All These Reasons...</h3>
+
+                <p>
+                    If I had to write 1,461 reasons all over again,
+                    I would still run out of words.
+
+                    Because loving you is not just about having reasons.
+                    It's about choosing you, even on ordinary days,
+                    even on difficult days, and every day in between.
+
+                    And if I could live these 1,461 days again,
+                    I would still want every single one of them with you.
+
+                    You are not just one of my reasons.
+                    You are the person behind all of them.
+
+                    Thank you for being you, mylove.
+                    I will keep choosing you, today and always. ♡
+                </p>
+
+                <div class="signature">
+                    Forever yours ♡
+                </div>
+
+            </div>
+
+        </section>
+
+
+    {% elif slug == "letters" %}
+
+        <!-- LETTER FROM MY HEART -->
+
+        <section class="letter-container">
+
+            <div class="letter-paper">
+
+                <div class="letter-top">
+
+                    <div class="heart">♡</div>
+
+                    <h2>A Letter From My Heart</h2>
+
+                    <p>
+                        For the person I never want to lose.
+                    </p>
+
+                </div>
+
+                <div class="letter-divider"></div>
+
+                <div class="letter-body">
+
+                    <div class="letter-greeting">
+                        My dearest Lover,
+                    </div>
+
+                    <p>
+                        I don't always know how to express everything
+                        I feel, but today I want to take the time to
+                        tell you something that comes straight from
+                        my heart.
+                    </p>
+
+                    <p>
+                        First, I want to say I'm sorry.
+                        I'm sorry for the times I suddenly get angry,
+                        for the moments when my attitude becomes
+                        difficult to understand, and for the times
+                        I make things harder for you when all you
+                        deserve is love and understanding.
+                    </p>
+
+                    <p>
+                        I know that loving me isn't always easy.
+                        There are moments when my emotions get the
+                        best of me, when I react without thinking,
+                        and when my behavior might hurt you.
+                        I know that saying sorry is not enough if
+                        I keep making the same mistakes. I don't
+                        want my apologies to become just words.
+                        I want you to see the changes through
+                        my actions.
+                    </p>
+
+                    <p>
+                        Thank you for being patient with me.
+                        Thank you for understanding me even when
+                        I don't make things easy.
+                        Thank you for loving me, for taking care
+                        of me, and for giving me things I ask for.
+                        I may not always say it, but I appreciate
+                        every little and big thing you do for me.
+                    </p>
+
+                    <p>
+                        I never want you to feel that your kindness
+                        and patience are something I take for granted.
+                        You deserve a love that makes you feel safe,
+                        appreciated, respected, and understood.
+                        I want to become someone who can give you
+                        that kind of love every day.
+                    </p>
+
+                    <p>
+                        I promise to work on myself.
+                        I will try to be more patient, to think
+                        before I react, to communicate instead
+                        of getting angry suddenly, and to listen
+                        to you with a more understanding heart.
+                        I know changing doesn't happen overnight,
+                        but I want to make that effort because
+                        you and our relationship are worth it.
+                    </p>
+
+                    <p>
+                        I want us to keep growing together.
+                        I want to build a future with you where
+                        we can understand each other better,
+                        face challenges together, celebrate
+                        our achievements, and still choose
+                        each other even on difficult days.
+                    </p>
+
+                    <p>
+                        I cannot promise that I will be perfect,
+                        but I can promise that I will keep learning,
+                        keep improving, and keep trying to love
+                        you in the ways you deserve.
+                        I don't want to change just because I'm
+                        afraid of losing you. I want to become
+                        better because I love you, I respect you,
+                        and I want us to have a beautiful future.
+                    </p>
+
+                    <p>
+                        Thank you for staying, for loving me,
+                        and for being part of my life.
+                        If I could choose someone to share my
+                        ordinary days, biggest dreams, and future
+                        with, I would still choose you.
+                    </p>
+
+                    <div class="letter-signature">
+                        I love you, Always Love♡
+                    </div>
+
+                </div>
+
+                <div class="letter-divider"></div>
+
+                <div class="letter-footer">
+                    Still learning. Still growing. Still choosing you. ♡
+                </div>
+
+            </div>
+
+        </section>
+
+
+    {% elif slug == "future" %}
+
+        <!-- OUR FUTURE -->
+
+        <section class="letter-container">
+
+            <div class="letter-paper">
+
+                <div class="letter-top">
+                    <div class="heart">♡</div>
+
+                    <h2>Our dreams together</h2>
+
+                    <p>For all the beautiful things waiting for us.</p>
+                </div>
+
+                <div class="letter-divider"></div>
+
+                <div class="letter-body">
+
+                    <div class="letter-greeting">
+                        My love,
+                    </div>
+
+                    <p>
+                        I know there are still so many things waiting
+                        for us in the future. We have dreams to achieve,
+                        plans to fulfill, and a life we both hope to build
+                        together.
+                    </p>
+
+                    <p>
+                        I dream of the day when we finally have our own
+                        home, when we become successful in our chosen
+                        paths, and when we get to build the family we've
+                        always imagined. I look forward to those simple
+                        moments when we no longer have to wish for them
+                        because we'll finally be living them.
+                    </p>
+
+                    <p>
+                        But honestly, there's one part of the future
+                        that scares me a little. It's the thought of
+                        you leaving to pursue your dream of going to
+                        Taiwan. I know how much that dream means to you,
+                        and I want you to have every opportunity to
+                        achieve it.
+                    </p>
+
+                    <p>
+                        Even if the thought of being far away from you
+                        scares me, I will still support you. I don't
+                        want my fear to become the reason you stop
+                        chasing something you've always wanted.
+                        If Taiwan is one of your dreams, then I want
+                        to be one of the people cheering you on.
+                    </p>
+
+                    <p>
+                        I know waiting won't always be easy. There may
+                        be days when I miss you more than usual, days
+                        when I wish you were beside me, and moments
+                        when the distance feels heavier than expected.
+                        But wherever life takes you, I hope you always
+                        remember that someone here will be waiting
+                        for you, believing in you, and loving you.
+                    </p>
+
+                    <p>
+                        Because at the end of all my dreams, you're
+                        still the person I want beside me. I don't
+                        just want to share my happiest moments with you.
+                        I want to experience the ordinary days, the
+                        challenges, the achievements, and even the
+                        quiet moments of growing old together.
+                    </p>
+
+                    <p>
+                        I don't know exactly what our future will look
+                        like. A lot of things can happen, and our plans
+                        might change along the way. But one thing I
+                        hope never changes is our willingness to keep
+                        choosing each other.
+                    </p>
+
+                    <p>
+                        I want to build that home with you, celebrate
+                        our success with you, raise a family with you
+                        if that's what life has for us, and spend my
+                        older years still holding your hand.
+                    </p>
+
+                    <p>
+                        So go after your dreams, my love. I'll support
+                        you, even when it's difficult for me to imagine
+                        being far away from you. I hope we both get to
+                        become the people we've always dreamed of
+                        becoming, and that we get to enjoy that life
+                        together.
+                    </p>
+
+                    <div class="letter-signature">
+                        In every version of my future, I want you. ♡
+                    </div>
+
+                </div>
+
+                <div class="letter-divider"></div>
+
+                <div class="letter-footer">
+                    Different dreams, one future. Still us. ♡
+                </div>
+
+            </div>
+
+        </section>
+
+
+    {% elif slug == "final" %}
+
+        <!-- ANNIVERSARY SURPRISE -->
+
+        <!-- FLOATING SONG BUTTON -->
+        <button type="button"
+                class="anniversary-song-button"
+                id="playOurSong">
+
+            ♫ Play Our Song ♡
+
+        </button>
+
+        <!-- BACKGROUND MUSIC -->
+        <audio id="anniversaryMusic" loop preload="auto">
+            <source
+                src="{{ url_for('static', filename='music/oursong.mp3') }}"
+                type="audio/mpeg">
+        </audio>
+
+        <!-- ANNIVERSARY LETTER -->
+        <section class="letter-container anniversary-letter-hidden"
+                 id="anniversaryLetter">
+
+            <div class="letter-paper">
+
+                <div class="letter-top">
+
+                    <div class="heart">♡</div>
+
+                    <h2>Happy 4th Anniversary, Love!</h2>
+
+                    <p>
+                        Four years of love, laughter, and choosing each other.
+                    </p>
+
+                </div>
+
+                <div class="letter-divider"></div>
+
+                <div class="letter-body">
+
+                    <div class="letter-greeting">
+                        To my love, baby, babe, my one and only...
+                    </div>
+
+                    <p>
+                        Happy 4th Anniversary, love! ♡
+
+                        Honestly, wala gyud ko nag-expect nga makaabot ta
+                        ani nga point. Kay sauna, ana pa gyud ko nga dili
+                        man kaha ko ganahan mag-uyab-uyab og dugay?
+                        Ganahan ra ko maglingaw-lingaw, maghubog-hubog,
+                        ug dili ganahan pugngan. Hahahaha!
+
+                        Pero tan-awa gud ta karon, baby. Kinsa may magtuo
+                        nga ang taw nga sauna dili ganahan og commitment,
+                        naa na diay karon sa iyang fourth year of being
+                        in love with the same person? Look what you've
+                        done to me. Hahahaha! ♡
+                    </p>
+
+                    <p>
+                        Daghan kaayo silag giingon sauna nga dili daw ta
+                        magdugay. Daghan tag naagian nga babag, challenges,
+                        ug moments nga dili sayon. Sa sugod pa lang,
+                        lisud na gyud kaayo atong journey. Pero tan-awa ta
+                        karon, love. Four years na ta! And here we are,
+                        still together, still learning, and still choosing
+                        each other.
+                    </p>
+
+                    <p>
+                        Kabalo ko dili perfect atong relationship.
+                        Away-away lang gyud ta usahay, maglalis,
+                        magtinubagay og batasan. Pero wala tay choice ani
+                        kundi mag-agwanta sa usag usa kay murag wala nay
+                        modawat sa atong mga batasan nga parehas nato.
+                        Hahahahaha!
+
+                        Kidding aside, I wouldn't want to go through
+                        all these little arguments and silly moments
+                        with anyone else. Ikaw ra gyud akong gusto
+                        kauban ani tanan. ♡
+                    </p>
+
+                    <p>
+                        But seriously, thank you for staying with me.
+                        Thank you sa imong patience, understanding,
+                        efforts, and sa tanan nimong gipakita nga love.
+                        Thank you for making me feel that I am loved
+                        and for being part of my everyday life.
+
+                        I hope you know how much I appreciate you,
+                        even in moments when I forget to say it.
+                    </p>
+
+                    <p>
+                        I hope we get to make more memories together.
+                        More travels, more dates, more random pictures,
+                        more laughter, more achievements, and more
+                        ordinary days nga mahimong special basta kuyog ta.
+
+                        I want more spontaneous moments with you,
+                        more late-night conversations, more silly jokes,
+                        and more memories nga puhon ato na lang
+                        kataw-an kung ato nang balikan.
+                    </p>
+
+                    <p>
+                        I know naa pa tay daghang challenges nga atubangon.
+                        Dili man nato mahibaw-an unsay mahitabo sa future,
+                        pero I hope we never get tired of understanding
+                        each other, choosing each other, and fixing things
+                        whenever life gets difficult.
+
+                        I hope we continue to become better individuals
+                        while growing together as partners.
+                    </p>
+
+                    <p>
+                        Four years down, and I still want more years with you.
+                        I still want to annoy you, make you laugh, hold your
+                        hand, celebrate your wins, comfort you on your bad
+                        days, and experience everything life has prepared
+                        for us.
+
+                        I want to be there for your little victories
+                        and your biggest dreams. I want to see you
+                        achieve everything you've been wishing for.
+                    </p>
+
+                    <p>
+                        I may not always be the sweetest person, and
+                        sometimes lisud pud ko sabton, pero please know
+                        that I love you more than words can explain.
+
+                        Thank you for being my partner, my comfort,
+                        my favorite person, and someone I get to call
+                        mine. I am so grateful nga ikaw akong nakaila
+                        ug ikaw akong gipili.
+                    </p>
+
+                    <p>
+                        So here's to us, baby. To the four years we've
+                        shared and to all the beautiful years still
+                        waiting for us.
+
+                        Whatever happens, I hope we continue writing
+                        this story together. I want to keep choosing you,
+                        loving you, and making new memories with you.
+                    </p>
+
+                    <p>
+                        Happy 4th Anniversary again, my love!
+
+                        I love you so much, baby. Always remember
+                        that you are my favorite person and my
+                        favorite part of this life.
+
+                        If I had to start all over again, I would
+                        still want it to be you. Always you. ♡
+                    </p>
+
+                    <div class="letter-signature">
+                        I love you, today, tomorrow, and always. ♡
+                    </div>
+
+                </div>
+
+                <div class="letter-divider"></div>
+
+                <div class="letter-footer">
+                    Four years, countless memories, one love. Still us. ♡
+                </div>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <a href="{{ url_for('chapters_page') }}"
+       class="back-chapters">
+
+        Return to our chapters ♡
+
+    </a>
+
+</main>
+
+
+<!-- REASONS JAVASCRIPT -->
+
+{% if slug == "reasons" %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const reasons = [
+
+        "Because your smile makes even my hardest days feel a little brighter.",
+        "Because you make me feel loved without having to ask.",
+        "Because I can be completely myself whenever I'm with you.",
+        "Because even silence feels comfortable when we're together.",
+        "Because you remember the little things about me.",
+        "Because you make ordinary days feel special.",
+        "Because you support my dreams and believe in me.",
+        "Because you stay even when things are not easy.",
+        "Because your happiness matters so much to me.",
+        "Because I still get excited whenever I see you.",
+        "Because you're my favorite person to share stories with.",
+        "Because I love discovering new things about you.",
+        "Because you inspire me to become a better person.",
+        "Because I get to celebrate life's milestones with you.",
+        "Because after all these days, I still choose you.",
+        "Because your laugh is one of my favorite sounds.",
+        "Because you make me feel safe and understood.",
+        "Because I love the way you care for the people you love.",
+        "Because even the simplest moments become beautiful with you.",
+        "Because I can tell you about my day and know you'll listen.",
+        "Because you make me feel appreciated.",
+        "Because I love your little habits and quirks.",
+        "Because you're the person I want to tell good news first.",
+        "Because you make distance and difficult days worth overcoming.",
+        "Because I love making memories with you.",
+        "Because you remind me that love can feel peaceful.",
+        "Because I can laugh at the silliest things with you.",
+        "Because you make me feel like I belong.",
+        "Because I love the way you look at me.",
+        "Because you are part of my favorite memories.",
+        "Because I want to grow and learn with you.",
+        "Because you make me excited about our future.",
+        "Because I appreciate the effort you put into us.",
+        "Because you make me feel special in your own way.",
+        "Because I love hearing your voice.",
+        "Because you are patient with me.",
+        "Because I can share my fears with you.",
+        "Because you make the little victories worth celebrating.",
+        "Because you bring comfort to my difficult days.",
+        "Because I love planning little things with you.",
+        "Because I want to experience more firsts with you.",
+        "Because you make me smile even when you're not around.",
+        "Because I love the person you are.",
+        "Because your dreams matter to me.",
+        "Because I want to see you achieve everything you wish for.",
+        "Because I love being part of your journey.",
+        "Because we can make memories out of ordinary afternoons.",
+        "Because you make my world a little warmer.",
+        "Because I choose to understand you.",
+        "Because I want to keep learning how to love you better."
+
+    ];
+
+
+    const reasonText = document.getElementById("reasonText");
+    const reasonNumber = document.getElementById("reasonNumber");
+
+    const discoverButton = document.getElementById("discoverReason");
+    const nextButton = document.getElementById("nextReason");
+    const favoriteButton = document.getElementById("favoriteReason");
+
+    const discoveredCount = document.getElementById("discoveredCount");
+    const totalReasons = document.getElementById("totalReasons");
+
+    const favoriteList = document.getElementById("favoriteList");
+    const reasonMessage = document.getElementById("reasonMessage");
+
+    const STORAGE_FAVORITES = "joyFavoriteReasons";
+    const STORAGE_DISCOVERED = "joyDiscoveredReasons";
+
+    let currentIndex = 0;
+
+    let discovered = JSON.parse(
+        localStorage.getItem(STORAGE_DISCOVERED) || "[]"
+    );
+
+    let favorites = JSON.parse(
+        localStorage.getItem(STORAGE_FAVORITES) || "[]"
+    );
+
+
+    totalReasons.textContent = reasons.length;
+
+
+    function updateCounter() {
+
+        discoveredCount.textContent = discovered.length;
+
+        localStorage.setItem(
+            STORAGE_DISCOVERED,
+            JSON.stringify(discovered)
+        );
+
+    }
+
+
+    function showReason(index) {
+
+        currentIndex = index;
+
+        reasonText.textContent = reasons[index];
+
+        reasonNumber.textContent =
+            "REASON #" + (index + 1);
+
+        if (!discovered.includes(index)) {
+
+            discovered.push(index);
+
+            updateCounter();
+
+        }
+
+        reasonMessage.textContent = "";
+
+        renderFavorites();
+
+    }
+
+
+    function discoverRandomReason() {
+
+        let availableReasons = [];
+
+        for (let i = 0; i < reasons.length; i++) {
+
+            if (!discovered.includes(i)) {
+
+                availableReasons.push(i);
+
+            }
+
+        }
+
+        if (availableReasons.length === 0) {
+
+            reasonMessage.textContent =
+                "You've discovered all our little reasons! ♡";
+
+            return;
+
+        }
+
+        const randomIndex = Math.floor(
+            Math.random() * availableReasons.length
+        );
+
+        showReason(availableReasons[randomIndex]);
+
+    }
+
+
+    function showNextReason() {
+
+        let nextIndex = (currentIndex + 1) % reasons.length;
+
+        showReason(nextIndex);
+
+    }
+
+
+    function saveFavorite() {
+
+        if (favorites.includes(currentIndex)) {
+
+            reasonMessage.textContent =
+                "This reason is already in your favorites. ♡";
+
+            return;
+
+        }
+
+        favorites.push(currentIndex);
+
+        localStorage.setItem(
+            STORAGE_FAVORITES,
+            JSON.stringify(favorites)
+        );
+
+        reasonMessage.textContent =
+            "Added to your favorite reasons! ♡";
+
+        renderFavorites();
+
+    }
+
+
+    function renderFavorites() {
+
+        favoriteList.innerHTML = "";
+
+        if (favorites.length === 0) {
+
+            favoriteList.innerHTML =
+                '<li class="no-favorites">Your favorite reasons will appear here.</li>';
+
+            return;
+
+        }
+
+        favorites.forEach(function (index) {
+
+            if (reasons[index] === undefined) return;
+
+            const item = document.createElement("li");
+
+            item.textContent =
+                "♡ Reason #" + (index + 1) + " — " + reasons[index];
+
+            favoriteList.appendChild(item);
+
+        });
+
+    }
+
+
+    discoverButton.addEventListener(
+        "click",
+        discoverRandomReason
+    );
+
+    nextButton.addEventListener(
+        "click",
+        showNextReason
+    );
+
+    favoriteButton.addEventListener(
+        "click",
+        saveFavorite
+    );
+
+
+    updateCounter();
+
+    renderFavorites();
+
+    showReason(0);
+
+});
+
+</script>
+
+{% endif %}
+
+
+<!-- ANNIVERSARY MUSIC JAVASCRIPT -->
+
+{% if slug == "final" %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const playButton = document.getElementById("playOurSong");
+    const music = document.getElementById("anniversaryMusic");
+    const letter = document.getElementById("anniversaryLetter");
+
+    if (!playButton || !music || !letter) {
+        return;
+    }
+
+    let letterRevealed = false;
+
+    playButton.addEventListener("click", function () {
+
+        /* REVEAL THE ANNIVERSARY LETTER */
+
+        if (!letterRevealed) {
+
+            letter.classList.remove("anniversary-letter-hidden");
+            letter.classList.add("anniversary-letter-visible");
+
+            letterRevealed = true;
+
+            setTimeout(function () {
+
+                letter.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }, 300);
+
+        }
+
+        /* PAUSE OR PLAY THE MUSIC */
+
+        if (music.paused) {
+
+            music.play()
+                .then(function () {
+
+                    playButton.innerHTML = "♫ Our Song Is Playing ♡";
+                    playButton.classList.add("playing");
+
+                })
+                .catch(function (error) {
+
+                    console.error("Music playback error:", error);
+
+                    playButton.innerHTML = "♫ Try Playing Again ♡";
+
+                    alert(
+                        "Unable to play the music. Please check if oursong.mp3 is inside static/music/."
+                    );
+
+                });
+
+        } else {
+
+            music.pause();
+
+            playButton.innerHTML = "♫ Play Our Song ♡";
+            playButton.classList.remove("playing");
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endif %}
+
+</body>
+</html>
